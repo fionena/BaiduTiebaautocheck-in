@@ -1,0 +1,19 @@
+name: 贴吧自动签到
+
+on:
+  schedule:
+    - cron: "30 22 * * *" # UTC 22:30 = 北京时间 06:30
+  workflow_dispatch:
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 签到
+        run: python tieba_sign.py
+        env:
+          BDUSS: ${{ secrets.BDUSS }}
